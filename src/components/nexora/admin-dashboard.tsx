@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate, useSearch } from "@tanstack/react-router";
+import { getRouteApi } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { Download, FileDown, LoaderCircle, LogOut, RefreshCw, Save, Search, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
@@ -12,6 +12,8 @@ import { downloadBlob } from "@/lib/nexora";
 import { supabase } from "@/integrations/supabase/client";
 import { NexoraLogo } from "./logo";
 
+const adminRoute = getRouteApi("/_authenticated/admin");
+
 type EnquiryRow = { id: string; full_name: string; email: string; phone: string; course: string; qualification: string; message: string; status: string; created_at: string };
 type ExportRow = EnquiryRow;
 
@@ -21,8 +23,8 @@ function csvCell(value: string) {
 }
 
 export function AdminDashboard() {
-  const search = useSearch({ from: "/admin" });
-  const navigate = useNavigate({ from: "/admin" });
+  const search = adminRoute.useSearch();
+  const navigate = adminRoute.useNavigate();
   const queryClient = useQueryClient();
   const fetchDashboard = useServerFn(getAdminDashboard);
   const fetchExport = useServerFn(getAdminEnquiryExport);
@@ -45,7 +47,7 @@ export function AdminDashboard() {
   }
 
   function updateUrl(values: { tab?: string; q?: string; course?: string; status?: string }) {
-    void navigate({ search: (previous) => ({ ...previous, ...values }), replace: true });
+    void navigate({ to: ".", search: (previous) => ({ ...previous, ...values }), replace: true });
   }
 
   if (dashboard.isPending) return <AdminFrame onSignOut={signOut}><div className="flex min-h-[50vh] items-center justify-center gap-3 text-sm text-muted-foreground"><LoaderCircle className="size-5 animate-spin text-cyan" /> Verifying administrator access…</div></AdminFrame>;
