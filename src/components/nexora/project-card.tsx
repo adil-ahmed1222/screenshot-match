@@ -6,7 +6,7 @@ const patternIcons = { resume: FileScan, dashboard: BarChart3, support: Bot, lea
 export function ProjectMockup({ project }: { project: LearningProject }) {
   const Icon = patternIcons[project.pattern];
   return (
-    <div className="relative h-52 overflow-hidden rounded-2xl border border-border/70 bg-background p-4" aria-hidden="true">
+    <div className="project-preview relative h-52 overflow-hidden rounded-2xl border border-border/70 bg-background p-4" aria-hidden="true">
       <div className="flex items-center gap-1.5 border-b border-border/70 pb-3"><span className="size-1.5 rounded-full bg-neon" /><span className="size-1.5 rounded-full bg-electric" /><span className="size-1.5 rounded-full bg-cyan" /><span className="ml-3 h-1.5 w-20 rounded-full bg-muted" /></div>
       <div className="mt-4 grid grid-cols-[42px_1fr] gap-4">
         <div className="space-y-2">{[1, 2, 3, 4].map((item) => <div key={item} className="h-6 rounded-md border border-border/60 bg-secondary/50" />)}</div>

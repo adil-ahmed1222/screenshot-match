@@ -34,3 +34,9 @@ use the editor.
 
 ## Assistant availability
 - Return handled provider outages as a successful chat envelope with `available: false`, not HTTP 503, so preview infrastructure does not misclassify a displayed fallback as a compilation failure.
+
+## Cinematic visual architecture
+- Reuse existing Framer Motion rather than installing a duplicate animation package; the public presentation must not alter working Cloud or Groq handlers.
+- Keep procedural programme scenes in src/components/3d and reusable visibility handling in src/hooks; offscreen/hidden scenes stop rendering and programme canvases animate only on interaction to cap GPU work.
+- Use BeamsBackground for decorative canvas lighting; CSS-pixel coordinates, capped DPR, ResizeObserver and reduced-motion/visibility handling prevent scaling errors and wasted frames.
+- The initial preloader exits on hydration readiness, not an artificial timer, and does not replay during navigation.

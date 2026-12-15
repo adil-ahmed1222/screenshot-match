@@ -1,7 +1,7 @@
-# Nexora Institute
+# Nexora visual redesign
 
-- [ ] Build the responsive premium homepage, navigation, 3D hero, programme cards and supporting sections.
-- [ ] Add course detail pages, working course enquiries and WhatsApp journeys.
-- [ ] Add the secure Groq-powered assistant with an unavailable-key fallback.
-- [ ] Add protected admin sign-in and enquiry management, ready for administrator activation.
-- [ ] Add legal pages, metadata, favicon and verify desktop/mobile interactions.
+- [ ] Replace the atmospheric background, floating navigation and cinematic hero with an interactive neural sphere.
+- [ ] Give all seven programmes distinct lightweight 3D visuals and redesign supporting sections, projects and contact.
+- [ ] Remove artificial preloader delays and respect reduced motion and offscreen animation limits.
+- [ ] Verify desktop/mobile navigation, programme links, WhatsApp, assistant and existing form validation.
+- [ ] Check public routes and protected admin sign-in; administrator activation remains deferred by the owner.

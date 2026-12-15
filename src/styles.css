@@ -40,15 +40,15 @@
 
 :root {
   --radius: 0.9rem;
-  --background: oklch(0.115 0.028 266);
+  --background: oklch(0.137 0.033 269);
   --foreground: oklch(0.97 0.008 250);
-  --card: oklch(0.16 0.032 264);
+  --card: oklch(0.17 0.038 269);
   --card-foreground: oklch(0.97 0.008 250);
   --popover: oklch(0.145 0.032 264);
   --popover-foreground: oklch(0.97 0.008 250);
-  --primary: oklch(0.61 0.21 263);
+  --primary: oklch(0.611 0.212 263);
   --primary-foreground: oklch(0.985 0.005 250);
-  --secondary: oklch(0.195 0.04 264);
+  --secondary: oklch(0.166 0.037 269);
   --secondary-foreground: oklch(0.94 0.015 250);
   --muted: oklch(0.18 0.026 263);
   --muted-foreground: oklch(0.73 0.025 256);
@@ -61,14 +61,14 @@
   --ring: oklch(0.67 0.18 245);
   --electric: oklch(0.61 0.21 263);
   --neon: oklch(0.62 0.24 292);
-  --cyan: oklch(0.79 0.15 220);
+  --cyan: oklch(0.797 0.134 211);
   --whatsapp: oklch(0.72 0.19 150);
   --font-display: "Space Grotesk", sans-serif;
   --font-body: "Inter", sans-serif;
 }
 
 @utility section-shell {
-  width: min(100% - 2rem, 80rem);
+  width: min(100% - 4rem, 72rem);
   margin-inline: auto;
 }
 
@@ -145,3 +145,43 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
   .course-tilt:hover { transform: none; }
 }
+
+/* Cinematic environments use semantic brand tokens rather than flat section fills. */
+.beams-atmosphere { background: radial-gradient(ellipse at 75% 30%, color-mix(in oklab, var(--neon) 9%, transparent), transparent 55%), radial-gradient(ellipse at 15% 15%, color-mix(in oklab, var(--electric) 12%, transparent), transparent 60%); }
+.cinematic-hero { background: radial-gradient(ellipse at 80% 65%, color-mix(in oklab, var(--electric) 10%, transparent), transparent 40%), var(--background); }
+.hero-title { font-size: clamp(3.1rem, 5.8vw, 5.05rem); line-height: 1.04; }
+.hero-horizon { background: linear-gradient(transparent 88%, var(--background)), radial-gradient(ellipse at 50% 110%, color-mix(in oklab, var(--neon) 14%, transparent), transparent 50%); }
+.tomorrow-gradient { background: linear-gradient(110deg, var(--electric), var(--neon), var(--cyan), var(--electric)); background-size: 240% 100%; background-clip: text; color: transparent; animation: spectral-shift 10s ease infinite; }
+.primary-cta { background: linear-gradient(115deg, var(--primary), color-mix(in oklab, var(--primary) 80%, var(--neon))); border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent); box-shadow: 0 8px 32px color-mix(in oklab, var(--primary) 24%, transparent), inset 0 1px 0 color-mix(in oklab, var(--foreground) 20%, transparent); transition: transform 200ms; }
+.primary-cta:hover { transform: translateY(-2px); }
+.neural-halo { background: radial-gradient(ellipse, color-mix(in oklab, var(--electric) 16%, transparent), transparent 70%); box-shadow: 0 0 100px color-mix(in oklab, var(--electric) 8%, transparent); }
+.neural-panel { border-color: color-mix(in oklab, var(--electric) 26%, transparent); animation: panel-drift 8s ease-in-out infinite; box-shadow: 0 16px 40px color-mix(in oklab, var(--background) 70%, transparent), inset 0 1px 0 color-mix(in oklab, var(--foreground) 8%, transparent); }
+.neural-panel:nth-of-type(4) { animation-delay: -3s; }
+.neural-panel:nth-of-type(5) { animation-delay: -5s; }
+.floating-header { width: min(100% - 3rem, 76rem); margin: 20px auto 0; border: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent); border-radius: 18px; box-shadow: 0 12px 50px color-mix(in oklab, var(--background) 35%, transparent); transition: background 250ms, box-shadow 250ms; }
+.floating-header .section-shell { width: calc(100% - 2.5rem); }
+.programme-art { background: radial-gradient(ellipse at 50% 50%, color-mix(in oklab, var(--electric) 15%, var(--background)), var(--background)); }
+.programme-art-grid { background-image: linear-gradient(color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--border) 35%, transparent) 1px, transparent 1px); background-size: 30px 30px; mask-image: radial-gradient(ellipse, transparent 20%, var(--foreground)); }
+.programme-card { position: relative; background: linear-gradient(145deg, color-mix(in oklab, var(--card) 94%, transparent), color-mix(in oklab, var(--secondary) 80%, transparent)); }
+.programme-card:hover { border-color: color-mix(in oklab, var(--cyan) 55%, transparent); }
+.approach-section { background: radial-gradient(ellipse at 0% 50%, color-mix(in oklab, var(--neon) 9%, transparent), transparent 65%), var(--secondary); }
+.approach-card { background: linear-gradient(140deg, color-mix(in oklab, var(--card) 90%, transparent), color-mix(in oklab, var(--background) 70%, transparent)); }
+.project-environment { background: radial-gradient(ellipse at 90% 20%, color-mix(in oklab, var(--cyan) 5%, transparent), transparent 55%), var(--secondary); }
+.project-rail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(310px, 360px); overflow-x: auto; gap: 1.5rem; padding: 1rem 0 2rem; scroll-snap-type: x mandatory; scrollbar-color: var(--primary) var(--secondary); }
+.project-rail > * { scroll-snap-align: start; }
+.project-preview { transform: perspective(900px) rotateX(4deg) rotateY(-5deg); transform-origin: center; transition: transform 300ms; box-shadow: 0 15px 24px color-mix(in oklab, var(--background) 60%, transparent); }
+.group:hover .project-preview { transform: perspective(900px) rotateX(0) rotateY(0); }
+.journey-node { position: relative; }
+.journey-node::before { content: ""; position: absolute; inset: -5px; border: 1px solid color-mix(in oklab, var(--cyan) 15%, transparent); border-radius: 20px; }
+@keyframes spectral-shift { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes panel-drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 639px) {
+  .section-shell { width: calc(100% - 2.5rem); }
+  .floating-header { width: calc(100% - 1.5rem); margin-top: 12px; }
+  .floating-header .section-shell { width: calc(100% - 1.5rem); }
+  .hero-title { font-size: clamp(2.6rem, 10.5vw, 4rem); }
+  .cinematic-hero { padding-top: 130px; }
+  .project-rail { grid-auto-columns: 88%; }
+  .neural-panel { padding: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tomorrow-gradient, .neural-panel { animation: none; } .project-preview { transform: none; } }

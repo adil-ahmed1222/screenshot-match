@@ -1,9 +1,10 @@
+import { BeamsBackground } from "@/components/ui/beams-background";
 import type { ReactNode } from "react";
 
 export function PageHero({ eyebrow, title, description, children }: { eyebrow: string; title: ReactNode; description: string; children?: ReactNode }) {
   return (
     <section className="relative isolate overflow-hidden pb-16 pt-40 sm:pb-24">
-      <div className="grid-surface absolute inset-0 -z-20 opacity-40" />
+      <BeamsBackground intensity="low" className="-z-10" />
       <div className="absolute left-1/2 top-0 -z-10 size-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-[130px]" />
       <div className="section-shell">
         <p className="text-xs font-semibold tracking-[0.24em] text-cyan">{eyebrow}</p>

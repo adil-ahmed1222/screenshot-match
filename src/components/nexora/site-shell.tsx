@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Linkedin, Menu, MessageCircle, X } from "lucide-react";
 import { courses } from "@/data/courses";
@@ -15,9 +15,15 @@ const navigation = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 30);
+    update(); window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-xl">
-      <div className="section-shell flex h-20 items-center justify-between gap-6">
+    <header className={`floating-header fixed inset-x-0 top-0 z-50 backdrop-blur-xl ${scrolled ? "bg-background/95" : "bg-background/60"}`}>
+      <div className="section-shell flex h-[72px] items-center justify-between gap-6">
         <NexoraLogo />
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
           {navigation.map((item) => (
@@ -27,7 +33,7 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="hidden lg:block">
-          <Link to="/contact" className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
+          <Link to="/contact" className="inline-flex items-center gap-2 primary-cta rounded-full px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
             Talk to an Advisor <ArrowUpRight className="size-4" />
           </Link>
         </div>
@@ -36,7 +42,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open && (
-        <nav className="border-t border-border bg-popover px-6 py-5 lg:hidden" aria-label="Mobile navigation">
+        <nav className="rounded-b-2xl border-t border-border bg-popover/95 px-6 py-5 lg:hidden" aria-label="Mobile navigation">
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navigation.map((item) => (
               <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base text-secondary-foreground hover:bg-accent">
