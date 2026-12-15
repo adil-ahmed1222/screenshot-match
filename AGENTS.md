@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Presentation dependencies
+- Keep Framer Motion and the Three.js stack declared in package.json; use Fiber 9 and Drei 10 with React 19 so animation imports and JSX scene types resolve in clean builds.
