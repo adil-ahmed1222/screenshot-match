@@ -31,3 +31,6 @@ use the editor.
 
 ## Presentation dependencies
 - Keep Framer Motion and the Three.js stack declared in package.json; use Fiber 9 and Drei 10 with React 19 so animation imports and JSX scene types resolve in clean builds.
+
+## Assistant availability
+- Return handled provider outages as a successful chat envelope with `available: false`, not HTTP 503, so preview infrastructure does not misclassify a displayed fallback as a compilation failure.

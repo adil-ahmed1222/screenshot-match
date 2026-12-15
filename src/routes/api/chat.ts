@@ -27,7 +27,7 @@ export const Route = createFileRoute("/api/chat")({
           return Response.json({ reply: "Please send a shorter, valid question." }, { status: 400 });
         }
         const apiKey = process.env["GROQ_API_KEY"];
-        if (!apiKey) return Response.json({ reply: fallback }, { status: 503 });
+        if (!apiKey) return Response.json({ reply: fallback, available: false });
 
         const programmeGuide = courses.map((course) => `${course.title}: ${course.description} Topics: ${course.topics.join(", ")}`).join("\n");
         const system = `You are NEXORA AI ASSISTANT, the helpful programme guide for Nexora Institute. Answer clearly and concisely. Use only this programme guide:\n${programmeGuide}\nExplain course differences and recommend programmes based on visitor interests. Beginners may consider Data Analytics, Business Analyst or AI Integration depending on goals. Never invent fees, durations, schedules, certifications, placement guarantees, eligibility, partnerships, statistics or student outcomes. For those details or counselling, direct the visitor to WhatsApp: ${whatsappUrl()} and phone +91 8688623578. Ask for a name or contact information only when relevant to a counselling request, and never request sensitive information.`;
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/api/chat")({
             method: "POST",
             headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
             body: JSON.stringify({
-              model: "llama-3.3-70b-versatile",
+              model: "openai/gpt-oss-20b",
               temperature: 0.25,
               max_tokens: 650,
               messages: [{ role: "system", content: system }, ...input.messages],
@@ -45,13 +45,13 @@ export const Route = createFileRoute("/api/chat")({
           });
           if (!response.ok) {
             console.error("Groq request failed", response.status);
-            return Response.json({ reply: fallback }, { status: 503 });
+            return Response.json({ reply: fallback, available: false });
           }
           const result = await response.json() as { choices?: { message?: { content?: string } }[] };
           const reply = result.choices?.[0]?.message?.content?.trim();
           return Response.json({ reply: reply || fallback });
         } catch {
-          return Response.json({ reply: fallback }, { status: 503 });
+          return Response.json({ reply: fallback, available: false });
         }
       },
     },
